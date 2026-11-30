@@ -55,7 +55,7 @@ def analyze_password(password):
     return score, rating, color, checks
 
 
-st.title("🛡️ CyberSafe")
+st.title("🛡️ SafeWurd")
 st.subheader("Password Strength Analyzer")
 
 st.write(
@@ -126,4 +126,4 @@ if st.button("Analyze Password", type="primary"):
         )
 
 st.divider()
-st.caption("CyberSafe | Python Cybersecurity Portfolio Project")
+st.caption("SafeWurd | Python Project #1")
