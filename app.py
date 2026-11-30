@@ -8,6 +8,65 @@ st.set_page_config(
     layout="centered"
 )
 
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #0B1424;
+    color: #EAF3FF;
+}
+
+.block-container {
+    max-width: 850px;
+    padding-top: 3rem;
+}
+
+h1, h2, h3 {
+    color: #FFFFFF !important;
+}
+
+.stMarkdown p {
+    color: #B9CBE0;
+}
+
+.stTextInput input {
+    background-color: #15263C;
+    color: #FFFFFF;
+    border: 1px solid #3B5575;
+    border-radius: 10px;
+}
+
+.stButton > button {
+    background-color: #2674D9;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    padding: 12px 24px;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #398DFF;
+    color: white;
+    border: none;
+}
+
+div[data-testid="stMetric"] {
+    background-color: #15263C;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #66B5FF;
+}
+
+.stProgress > div > div > div {
+    background-color: #398DFF;
+}
+</style>
+""", unsafe_allow_html=True)
+
 COMMON_PASSWORDS = {
     "password", "password123", "123456",
     "12345678", "qwerty", "admin",
@@ -74,7 +133,11 @@ password = st.text_input(
     placeholder="Enter a test password"
 )
 
-if st.button("Analyze Password", type="primary"):
+if st.button(
+    "Analyze Password →",
+    type="primary",
+    use_container_width=True
+):
 
     if not password:
         st.warning("Please enter a sample password.")
