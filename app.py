@@ -119,14 +119,9 @@ COMMON_PASSWORDS = {
 }
 
 
-def analyze_password(password):
-    score = 0
-    checks = {}
 
-    if len(password) >= 16:
-        score += 2
-    elif len(password) >= 12:
-        score += 1
+def analyze_password(password):
+    checks = {}
 
     checks["At least 12 characters"] = len(password) >= 12
     checks["Uppercase letters"] = bool(re.search(r"[A-Z]", password))
@@ -139,6 +134,8 @@ def analyze_password(password):
         password.lower() not in COMMON_PASSWORDS
     )
 
+    score = sum(checks.values())
+
     if score <= 2:
         rating = "Weak"
         color = "🔴"
@@ -148,6 +145,10 @@ def analyze_password(password):
     else:
         rating = "Strong by basic rules"
         color = "🟢"
+
+    return score, rating, color, checks
+
+  
 
     return score, rating, color, checks
 
