@@ -74,10 +74,10 @@ password = st.text_input(
 
 if st.button("Analyze Password", type="primary"):
 
-if not password:
+    if not password:
         st.warning("Please enter a sample password.")
 
-else:
+    else:
         score, rating, color, checks = analyze_password(password)
 
 st.divider()
@@ -110,7 +110,7 @@ missing = [
             if not passed
         ]
 
-if missing:
+        if missing:
             for item in missing:
                 st.write(f"• Improve: {item}")
         else:
