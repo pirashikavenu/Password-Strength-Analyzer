@@ -11,61 +11,106 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+
+/* Main purple background */
 .stApp {
-    background-color: #0B1424;
-    color: #EAF3FF;
+    background-color: #100D20;
+    color: #F5EEFF;
 }
 
+/* Main content */
 .block-container {
     max-width: 850px;
     padding-top: 3rem;
 }
 
+/* Headings */
 h1, h2, h3 {
     color: #FFFFFF !important;
 }
 
+/* Paragraphs */
 .stMarkdown p {
-    color: #B9CBE0;
+    color: #D5C6EE;
 }
 
+/* Password input label */
+.stTextInput label,
+.stTextInput label p,
+div[data-testid="stWidgetLabel"] p {
+    color: #F0E6FF !important;
+    opacity: 1 !important;
+}
+
+/* Password input field */
 .stTextInput input {
-    background-color: #15263C;
-    color: #FFFFFF;
-    border: 1px solid #3B5575;
-    border-radius: 10px;
+    background-color: #302346 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #7657AB !important;
+    border-radius: 10px !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
+/* Placeholder text */
+.stTextInput input::placeholder {
+    color: #CBB8EB !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #CBB8EB !important;
+}
+
+/* Input wrapper */
+div[data-baseweb="input"] {
+    background-color: #302346 !important;
+    border-radius: 10px !important;
+}
+
+/* Eye icon */
+.stTextInput button {
+    color: #D1B8FC !important;
+}
+
+/* Analyze button */
 .stButton > button {
-    background-color: #2674D9;
-    color: white;
-    border-radius: 10px;
-    border: none;
+    background-color: #8656DF !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
     padding: 12px 24px;
     font-weight: 600;
 }
 
+/* Button hover */
 .stButton > button:hover {
-    background-color: #398DFF;
-    color: white;
-    border: none;
+    background-color: #A47AFF !important;
+    color: #FFFFFF !important;
 }
 
+/* Security score cards */
 div[data-testid="stMetric"] {
-    background-color: #15263C;
+    background-color: #221A39;
+    border: 1px solid #503C73;
     border-radius: 12px;
-    padding: 15px;
+    padding: 16px;
 }
 
+/* Security score numbers */
 div[data-testid="stMetricValue"] {
-    color: #66B5FF;
+    color: #C4A1FF;
 }
 
+/* Progress bar */
 .stProgress > div > div > div {
-    background-color: #398DFF;
+    background-color: #A47AFF;
 }
+
+/* Divider */
+hr {
+    border-color: #503C73 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 COMMON_PASSWORDS = {
     "password", "password123", "123456",
