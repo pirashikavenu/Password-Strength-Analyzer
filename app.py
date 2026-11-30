@@ -110,7 +110,7 @@ missing = [
             if not passed
         ]
 
-        if missing:
+    if missing:
             for item in missing:
                 st.write(f"• Improve: {item}")
         else:
