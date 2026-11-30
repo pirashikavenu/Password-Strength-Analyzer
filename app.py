@@ -95,9 +95,23 @@ div[data-testid="stMetric"] {
 
 
 /* Security Score and Password Length labels */
-div[data-testid="stMetricLabel"] p {
-    color: #D8B4FE !important;
+
+/* Fix Security Score and Password Length labels */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricLabel"] p {
+    color: #F5EEFF !important;
+    -webkit-text-fill-color: #F5EEFF !important;
     opacity: 1 !important;
+}
+
+/* Keep the numbers lavender */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #C4A1FF !important;
+    -webkit-text-fill-color: #C4A1FF !important;
+}
+
 }
 
 /* Security Score and Password Length numbers */
