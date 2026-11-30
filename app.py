@@ -133,18 +133,11 @@ def analyze_password(password):
     checks["Lowercase letters"] = bool(re.search(r"[a-z]", password))
     checks["Numbers"] = bool(re.search(r"[0-9]", password))
     checks["Special characters"] = any(
-        c in string.punctuation for c in password
+        char in string.punctuation for char in password
     )
-
-    for name, passed in list(checks.items())[1:]:
-        if passed:
-            score += 1
-
-    common = password.lower() in COMMON_PASSWORDS
-    checks["Not in basic common-password list"] = not common
-
-    if common:
-        score = 0
+    checks["Not in basic common-password list"] = (
+        password.lower() not in COMMON_PASSWORDS
+    )
 
     if score <= 2:
         rating = "Weak"
