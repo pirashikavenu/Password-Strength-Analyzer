@@ -18,12 +18,12 @@ def analyze_password(password):
     score = 0
     checks = {}
 
-if len(password) >= 16:
+    if len(password) >= 16:
         score += 2
     elif len(password) >= 12:
         score += 1
 
-checks["At least 12 characters"] = len(password) >= 12
+    checks["At least 12 characters"] = len(password) >= 12
     checks["Uppercase letters"] = bool(re.search(r"[A-Z]", password))
     checks["Lowercase letters"] = bool(re.search(r"[a-z]", password))
     checks["Numbers"] = bool(re.search(r"[0-9]", password))
@@ -31,17 +31,17 @@ checks["At least 12 characters"] = len(password) >= 12
         c in string.punctuation for c in password
     )
 
-for name, passed in list(checks.items())[1:]:
+    for name, passed in list(checks.items())[1:]:
         if passed:
             score += 1
 
-common = password.lower() in COMMON_PASSWORDS
+    common = password.lower() in COMMON_PASSWORDS
     checks["Not in basic common-password list"] = not common
 
-if common:
+    if common:
         score = 0
 
-if score <= 2:
+    if score <= 2:
         rating = "Weak"
         color = "🔴"
     elif score <= 4:
