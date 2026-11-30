@@ -96,7 +96,7 @@ div[data-testid="stMetric"] {
 
 /* Security Score and Password Length labels */
 div[data-testid="stMetricLabel"] p {
-    color: #E9D5FF !important;
+    color: #D8B4FE !important;
     opacity: 1 !important;
 }
 
@@ -104,7 +104,6 @@ div[data-testid="stMetricLabel"] p {
 div[data-testid="stMetricValue"] {
     color: #C4A1FF !important;
 }
-
 
 /* Security score numbers */
 div[data-testid="stMetricValue"] {
