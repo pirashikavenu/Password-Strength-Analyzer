@@ -1,6 +1,3 @@
-<text color="secondary" size="sm">This is a replacement visual interface for your original program. It keeps the same six-point scoring logic and adds visual feedback.</text>
-
-<CodeBlock language="python" editable>
 import streamlit as st
 import re
 import string
@@ -128,4 +125,4 @@ st.info(
 
 st.divider()
 st.caption("CyberSafe | Python Cybersecurity Portfolio Project")
-</CodeBlock>
+
