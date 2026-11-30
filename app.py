@@ -91,11 +91,11 @@ with col1:
 with col2:
             st.metric("Password Length", len(password))
 
-        st.progress(score / 6)
+            st.progress(score / 6)
 
-        st.subheader(f"{color} {rating}")
+            st.subheader(f"{color} {rating}")
 
-        st.write("### Security Checks")
+            st.write("### Security Checks")
 
 for item, passed in checks.items():
             if passed:
