@@ -103,7 +103,7 @@ for item, passed in checks.items():
             else:
                 st.error(f"❌ {item}")
 
-        st.write("### Recommendations")
+            st.write("### Recommendations")
 
 missing = [
             item for item, passed in checks.items()
