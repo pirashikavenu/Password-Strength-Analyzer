@@ -14,6 +14,7 @@ COMMON_PASSWORDS = {
     "letmein", "welcome", "iloveyou"
 }
 
+
 def analyze_password(password):
     score = 0
     checks = {}
@@ -53,12 +54,13 @@ def analyze_password(password):
 
     return score, rating, color, checks
 
+
 st.title("🛡️ CyberSafe")
 st.subheader("Password Strength Analyzer")
 
 st.write(
-    "Evaluate a sample password and learn how "
-    "to improve its security."
+    "Evaluate a sample password and learn "
+    "how to improve its security."
 )
 
 st.warning(
@@ -80,49 +82,48 @@ if st.button("Analyze Password", type="primary"):
     else:
         score, rating, color, checks = analyze_password(password)
 
-st.divider()
-st.header("Security Report")
+        st.divider()
+        st.header("Security Report")
 
-col1, col2 = st.columns(2)
+        col1, col2 = st.columns(2)
 
-with col1:
+        with col1:
             st.metric("Security Score", f"{score}/6")
 
-with col2:
+        with col2:
             st.metric("Password Length", len(password))
 
-            st.progress(score / 6)
+        st.progress(score / 6)
 
-            st.subheader(f"{color} {rating}")
+        st.subheader(f"{color} {rating}")
 
-            st.write("### Security Checks")
+        st.write("### Security Checks")
 
-for item, passed in checks.items():
+        for item, passed in checks.items():
             if passed:
                 st.success(f"✅ {item}")
             else:
                 st.error(f"❌ {item}")
 
-            st.write("### Recommendations")
+        st.write("### Recommendations")
 
-missing = [
+        missing = [
             item for item, passed in checks.items()
             if not passed
         ]
 
-    if missing:
+        if missing:
             for item in missing:
                 st.write(f"• Improve: {item}")
         else:
             st.success("All basic checks passed!")
 
-st.info(
-            "This score measures simple password rules, "
+        st.info(
+            "This score checks basic password rules, "
             "not actual resistance to attacks. "
-            "Use unique, randomly generated passwords "
-            "and multifactor authentication."
+            "Use unique passwords and "
+            "multifactor authentication."
         )
 
 st.divider()
 st.caption("CyberSafe | Python Cybersecurity Portfolio Project")
-
