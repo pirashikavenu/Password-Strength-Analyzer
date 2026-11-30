@@ -81,7 +81,7 @@ if st.button("Analyze Password", type="primary"):
         score, rating, color, checks = analyze_password(password)
 
 st.divider()
-        st.header("Security Report")
+st.header("Security Report")
 
         col1, col2 = st.columns(2)
 
